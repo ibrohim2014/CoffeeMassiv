@@ -93,3 +93,16 @@ updateSnow();
 setInterval(updateSnow, 60000);
 document.addEventListener('visibilitychange', updateSnow);
 
+
+if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+  const reveal = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('in-view');
+      reveal.unobserve(entry.target);
+    }
+  });
+  document.querySelectorAll('main > section:not(:first-child), .drink-group').forEach(block => {
+    if (block.getBoundingClientRect().top >= window.innerHeight) reveal.observe(block);
+  });
+}

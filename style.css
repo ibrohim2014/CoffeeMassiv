@@ -809,3 +809,61 @@ article small {
   .selection-grid h3 {border:0;font-size:clamp(22px,5vw,31px);padding:12px}
   .selection-grid h3::after {width:30px;height:30px;font-size:17px}
 }
+
+/* Subtle motion without delaying navigation or search */
+@keyframes menu-in {
+  from {opacity:0; transform:translateY(-5px)}
+  to {opacity:1; transform:translateY(0)}
+}
+@keyframes content-in {
+  from {opacity:.55; transform:translateY(7px)}
+  to {opacity:1; transform:translateY(0)}
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root {--ease-out:cubic-bezier(.22,.75,.28,1)}
+  main > section:first-child {animation:content-in .32s var(--ease-out)}
+  nav.open, #language-options:not([hidden]) {
+    animation:menu-in .18s var(--ease-out);
+  }
+  nav a, footer a, .cta, .filters button, .picker button,
+  .selection-grid h3::after, .price-list tbody tr, #search {
+    transition:color .18s ease, background-color .2s ease,
+      border-color .2s ease, box-shadow .22s ease, transform .22s var(--ease-out);
+  }
+  .picker-toggle::after {transition:transform .2s var(--ease-out)}
+  .selection-grid a {
+    transition:transform .28s var(--ease-out), box-shadow .28s ease;
+  }
+  #search:focus {box-shadow:0 0 0 4px #00352212;border-color:#558370}
+  @media (hover:hover) and (pointer:fine) {
+    .selection-grid a:hover {
+      transform:translateY(-4px);
+      box-shadow:0 15px 32px #002e1e24;
+    }
+    .cta:hover {transform:translateY(-2px);box-shadow:0 6px 16px #00190f20}
+  }
+  .cta:active, .filters button:active, .picker button:active {
+    transform:scale(.98);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .photo, .cup {transition:none}
+}
+
+nav a {position:relative}
+nav a::after {
+  content:"";
+  position:absolute;
+  inset:auto 0 -5px;
+  height:2px;
+  background:var(--gold);
+  transform:scaleX(0);
+  transform-origin:left;
+}
+nav a:is([aria-current="page"],:hover,:focus-visible)::after {transform:scaleX(1)}
+@media (prefers-reduced-motion:no-preference) {
+  nav a::after {transition:transform .26s var(--ease-out)}
+  .in-view {animation:content-in .45s var(--ease-out)}
+  .cta span {transition:transform .25s var(--ease-out)}
+  .cta:is(:hover,:focus-visible) span {transform:translateX(4px)}
+}

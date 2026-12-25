@@ -1,0 +1,35 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "headers": [
+    {
+      "source": "/(.*)\\.(png|svg|webp|avif|jpg|jpeg)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=86400" }
+      ]
+    },
+    {
+      "source": "/(.*)\\.(css|js)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=300, must-revalidate" }
+      ]
+    },
+    {
+      "source": "/",
+      "headers": [
+        { "key": "Link", "value": "</coffee.png>; rel=preload; as=image" }
+      ]
+    },
+    {
+      "source": "/(index|massivcoffee)\\.html",
+      "headers": [
+        { "key": "Link", "value": "</coffee.png>; rel=preload; as=image" }
+      ]
+    },
+    {
+      "source": "/menyu.html",
+      "headers": [
+        { "key": "Link", "value": "</drinks.png>; rel=preload; as=image" }
+      ]
+    }
+  ]
+}

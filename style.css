@@ -662,7 +662,9 @@ article small {
 .price-list td {white-space:nowrap}
 .price-list thead {color:#876033;font-size:14px}
 .price-list tbody tr {border-top:1px solid #e3e6db}
-.price-list tbody tr:hover {background:#f5f2e7}
+@media (hover:hover) and (pointer:fine) {
+  .price-list tbody tr:hover {background:#f5f2e7}
+}
 @media(max-width:950px){
   .drink-group:not([hidden]) {grid-template-columns:1fr}
   .drink-photo {width:min(100%,330px);margin:auto}
@@ -1057,6 +1059,10 @@ header {box-shadow:0 3px 18px #001c131a}
   padding:0; font-weight:600; color:var(--green);
 }
 .drink-choice img {width:76px;height:76px;object-fit:cover;border-radius:14px}
+#menyu .drink-choice:focus {outline:none}
+.drink-choice:focus-visible img {outline:2px solid var(--green);outline-offset:3px}
+.drink-choice:focus-visible span {text-decoration:underline;text-underline-offset:4px}
+.price-list tbody tr:active {background:#efe8d6}
 .drink-choice span::after {content:"\f144";font:12px bootstrap-icons;margin-left:5px;color:#976532}
 .price-list tbody tr {cursor:pointer}
 #drink-details {
@@ -1064,6 +1070,21 @@ header {box-shadow:0 3px 18px #001c131a}
   padding:0; color:var(--green); background:#fffaf0;
 }
 #drink-details::backdrop {background:#001d16bc}
+@media (prefers-reduced-motion:no-preference) {
+  @supports (transition-behavior:allow-discrete) {
+    #drink-details, #drink-details::backdrop {
+      opacity:0;
+      transition:opacity .16s ease,transform .18s ease,
+        display .18s allow-discrete,overlay .18s allow-discrete;
+    }
+    #drink-details {transform:translateY(6px) scale(.985)}
+    #drink-details[open], #drink-details[open]::backdrop {opacity:1;transform:none}
+    @starting-style {
+      #drink-details[open], #drink-details[open]::backdrop {opacity:0}
+      #drink-details[open] {transform:translateY(6px) scale(.985)}
+    }
+  }
+}
 body:has(#drink-details[open]) {overflow:hidden}
 .detail-inner {
   display:grid;

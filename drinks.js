@@ -55,7 +55,7 @@ document.querySelectorAll('.drink-choice').forEach(button => {
       price.textContent = cell.textContent + local(' so‘m| сум| UZS');
       prices.append(size, price);
     }
-    button.focus({preventScroll:true});
     details.showModal();
+    details.scrollTop = 0;
   };
 });

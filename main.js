@@ -65,6 +65,20 @@ if (search) {
     refresh();
   });
   search.oninput = refresh;
+  search.form?.addEventListener('submit', event => {
+    event.preventDefault();
+    if (!search.value.trim()) return;
+    refresh();
+    if (selected && products.every(group => group.hidden)) {
+      selected = 0;
+      refresh();
+    }
+    const target = products.find(group => !group.hidden) || document.querySelector('#menyu output');
+    search.blur();
+    requestAnimationFrame(() => {
+      target.scrollIntoView({block: 'start', behavior: reducedMotion.matches ? 'instant' : 'smooth'});
+    });
+  });
   refresh();
 }
 

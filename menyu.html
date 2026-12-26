@@ -8,9 +8,9 @@
         content="Massiv Coffee — Toshkentda tun-u kun ochiq qahvaxona. Qahva, sovuq ichimliklar va shirinliklar menyusi.">
     <title>Menyu | Massiv Coffee — Toshkentda 24/7</title>
     <link rel="icon" href="logo.svg">
-    <link rel="stylesheet" href="bootstrap-icons/font/bootstrap-icons.css"><link rel="stylesheet" href="style.css?v=focus3">
+    <link rel="stylesheet" href="bootstrap-icons/font/bootstrap-icons.css"><link rel="stylesheet" href="style.css?v=search1">
     <script defer src='languages.js?v=mobile1'></script>
-    <script defer src='main.js?v=screen1'></script>
+    <script defer src='main.js?v=search1'></script>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&amp;family=Manrope:wght@400;500;600;700&amp;display=swap"></head>
 
 
@@ -56,7 +56,10 @@
         <section id="menyu">
             <div class="label">Massiv Coffee</div>
             <h1>Bizning menyu</h1>
-            <input type="search" id="search" placeholder="Menyudan qidirish…" aria-label="Menyudan qidirish">
+            <form class="menu-search" role="search">
+                <input type="search" id="search" enterkeyhint="search" placeholder="Menyudan qidirish…" aria-label="Menyudan qidirish">
+                <button type="submit" aria-label="Menyudan qidirish"><i class="bi bi-search" aria-hidden="true"></i></button>
+            </form>
             <div class="filters" role="group" aria-label="Menyu bo‘limlari">
                 <button aria-pressed="true">Barchasi</button>
                                 <button aria-pressed="false">Issiq qahva</button>

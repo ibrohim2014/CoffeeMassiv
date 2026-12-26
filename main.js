@@ -1,12 +1,26 @@
-﻿const nav = document.querySelector('#nav');
+﻿// Keep the first screen aligned with the actual header, including wrapped rows.
+const siteHeader = document.querySelector('header');
+function measureHeader() {
+  document.documentElement.style.setProperty('--header-height', siteHeader.offsetHeight + 'px');
+}
+measureHeader();
+if ('ResizeObserver' in window) {
+  new ResizeObserver(measureHeader).observe(siteHeader);
+} else {
+  window.addEventListener('resize', measureHeader);
+}
+const nav = document.querySelector('#nav');
 const toggle = document.querySelector('#toggle');
 function showNav(open) {
   nav.classList.toggle('open', open);
   toggle.setAttribute('aria-expanded', String(open));
-  toggle.textContent = open ? '×' : '☰';
+  toggle.querySelector('i').className = open ? 'bi bi-x-lg' : 'bi bi-list';
 }
 toggle.onclick = () => showNav(!nav.classList.contains('open'));
 nav.onclick = () => showNav(false);
+document.addEventListener('click', event => {
+  if (nav.classList.contains('open') && !event.target.closest('#toggle, #nav')) showNav(false);
+});
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && nav.classList.contains('open')) {
     showNav(false);
@@ -64,20 +78,24 @@ const localMonth = new Intl.DateTimeFormat('en-US', {
   timeZone: 'Asia/Tashkent', month: 'numeric'
 });
 
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const smallScreen = matchMedia('(max-width:760px)');
 function updateSnow() {
   const existing = document.querySelector('.snowfall');
-  if (!isWinter(Number(localMonth.format(new Date())))) {
+  if (document.hidden || reducedMotion.matches || navigator.connection?.saveData || !isWinter(Number(localMonth.format(new Date())))) {
     existing?.remove();
     return;
   }
-  if (existing) return;
+  const count = smallScreen.matches ? 8 : 24;
+  if (existing?.childElementCount === count) return;
+  existing?.remove();
 
   const layer = document.createElement('div');
   layer.className = 'snowfall';
   layer.setAttribute('aria-hidden', 'true');
-  for (let i = 0; i < 44; i++) {
+  for (let i = 0; i < count; i++) {
     const flake = document.createElement('span');
-    flake.textContent = i % 3 === 0 ? '❅' : '❄';
+    flake.className = i % 3 === 0 ? 'bi bi-snow2' : 'bi bi-snow';
     const duration = 10 + Math.random() * 14;
     flake.style.left = Math.random() * 100 + '%';
     flake.style.fontSize = 9 + Math.random() * 14 + 'px';
@@ -90,6 +108,8 @@ function updateSnow() {
   document.body.append(layer);
 }
 updateSnow();
+reducedMotion.addEventListener?.('change', updateSnow);
+smallScreen.addEventListener?.('change', updateSnow);
 setInterval(updateSnow, 60000);
 document.addEventListener('visibilitychange', updateSnow);
 
@@ -106,3 +126,6 @@ if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-
     if (block.getBoundingClientRect().top >= window.innerHeight) reveal.observe(block);
   });
 }
+
+
+

@@ -1,6 +1,4 @@
-﻿@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap");
-
-:root {
+﻿:root {
   --display: "Cormorant Garamond", Georgia, serif;
   --body: "Manrope", "Segoe UI", Arial, sans-serif;
 }
@@ -103,9 +101,9 @@ section {
 }
 
 .hero {
-  background: #00190f url(coffee.png) center/cover no-repeat;
+  background: #00190f url(coffee.jpg) center/cover no-repeat;
   color: #fffaf0;
-  min-height: clamp(540px, 46vw, 850px);
+  padding-block:clamp(24px,6vh,72px);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -308,9 +306,9 @@ footer {
 
   .hero {
     justify-content: flex-start;
-    padding-top: 42px;
-    padding-bottom: 76vw;
-    background: linear-gradient(#00170e 39%, transparent 58%), url(coffee.png) 91% bottom/170% auto no-repeat, #00170e
+    padding-top: clamp(16px,4vh,42px);
+    padding-bottom: min(72vw, 36vh);
+    background: linear-gradient(#00170e 39%, transparent 58%), url(coffee.jpg) 91% bottom/170% auto no-repeat, #00170e
   }
 
   h1 {
@@ -380,7 +378,7 @@ section:not(.hero):not(#haqida) .label {
 .cup {
   border-radius: 17px;
   aspect-ratio: 4/5;
-  background: url(menu.png) left center/304% auto;
+  background: url(menu.jpg) left center/304% auto;
   margin-bottom: 18px;
   transition: filter .25s
 }
@@ -421,7 +419,7 @@ section:not(.hero):not(#haqida) .label {
 }
 
 .cup {
-  background: url(coffee.png) 94% center/cover
+  background: url(coffee.jpg) 94% center/cover
 }
 
 .cta {
@@ -655,7 +653,7 @@ article small {
 .drink-photo,.photo.tea-preview {
   aspect-ratio:1;
   border-radius:16px;
-  background: url(drinks.png) 66.667% 0 / 404% 202% no-repeat;
+  background: url(drinks.jpg) 66.667% 0 / 404% 202% no-repeat;
 }
 .price-list h2 {margin:0 0 20px;font-size:clamp(36px,4vw,60px)}
 .price-list table {width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
@@ -695,18 +693,11 @@ article small {
   letter-spacing:.07em;
 }
 .picker-toggle span {font-weight:700}
-.picker-toggle svg {width:20px;height:20px;stroke-width:1.5}
+.picker-toggle .bi {font-size:18px}
 .picker-toggle::after {margin-left:2px}
-.picker svg,.picker-toggle::after {color:var(--gold)}
-.picker-toggle::after {
-  content:"";
-  width:6px;
-  height:6px;
-  border:solid currentColor;
-  border-width:0 1.5px 1.5px 0;
-  transform:translateY(-2px) rotate(45deg);
-}
-.picker-toggle[aria-expanded=true]::after {transform:translateY(2px) rotate(225deg)}
+.picker .bi,.picker-toggle::after {color:var(--gold)}
+.picker-toggle::after {content:"\f282";font:12px bootstrap-icons}
+.picker-toggle[aria-expanded=true]::after {transform:rotate(180deg)}
 #language-options {
   position:absolute;
   top:calc(100% + 9px);
@@ -731,7 +722,7 @@ article small {
 }
 .picker button:focus-visible {outline:2px solid var(--gold);outline-offset:1px}
 #language-options [aria-pressed=true] {background:var(--gold);color:#002e1e}
-#language-options [aria-pressed=true]::after {content:"✓";font-size:17px}
+#language-options [aria-pressed=true]::after {content:"\f633";font:17px bootstrap-icons}
 @media(max-width:420px){
   .picker-toggle {padding:0 9px}
   .picker button {gap:6px}
@@ -775,7 +766,7 @@ article small {
   content:"";
   display:block;
   height:100%;
-  background:url(drinks.png) left top / 404% 202% no-repeat;
+  background:url(drinks.jpg) left top / 404% 202% no-repeat;
 }
 .selection-grid a:nth-child(2) .selection-image::before {background-position:33.333% top}
 .selection-grid a:nth-child(3) .selection-image::before {background-position:66.667% top}
@@ -790,14 +781,14 @@ article small {
   border-top:1px solid #ebc79166;
 }
 .selection-grid h3::after {
-  content:"↗";
+  content:"\f144";
   display:grid;
   place-items:center;
   flex:none;
   width:38px;
   height:38px;
   border-radius:50%;
-  font:21px Arial,sans-serif;
+  font:18px bootstrap-icons;
   color:var(--gold);
   border:1px solid currentColor;
 }
@@ -920,7 +911,7 @@ header {box-shadow:0 3px 18px #001c131a}
 .selection-grid a {background:var(--forest)}
 @media(min-width:761px){
   .hero {
-    background-image:linear-gradient(90deg,#00291e8a,transparent 57%),url(coffee.png);
+    background-image:linear-gradient(90deg,#00291e8a,transparent 57%),url(coffee.jpg);
   }
 }
 @media(max-width:760px){
@@ -1066,7 +1057,7 @@ header {box-shadow:0 3px 18px #001c131a}
   padding:0; font-weight:600; color:var(--green);
 }
 .drink-choice img {width:76px;height:76px;object-fit:cover;border-radius:14px}
-.drink-choice span::after {content:" ↗";color:#976532}
+.drink-choice span::after {content:"\f144";font:12px bootstrap-icons;margin-left:5px;color:#976532}
 .price-list tbody tr {cursor:pointer}
 #drink-details {
   width:min(740px,92vw); max-height:90dvh; border:0; border-radius:22px;
@@ -1113,3 +1104,98 @@ body:has(#drink-details[open]) {overflow:hidden}
 }
 @media(prefers-reduced-motion:reduce){.coffee-intro{display:none}}
 
+
+.detail-inner .bi {font-size:18px} .phone .bi {font-size:17px} .cta .bi {line-height:1} #toggle .bi {display:grid;place-items:center}
+
+/* Keep small screens usable even in landscape. */
+@media(max-width:760px) {
+  nav.open {max-height:calc(100vh - 128px); max-height:calc(100dvh - 128px); overflow:auto; gap:6px}
+  nav a {display:flex;align-items:center;min-height:44px}
+  nav a::after {bottom:0}
+  .snowfall span {text-shadow:none}
+  .selection-grid h3 {min-width:0;overflow-wrap:anywhere}
+  .selection-image {align-self:stretch;min-height:100%}
+  .split h1,#menyu h1 {overflow-wrap:anywhere}
+  .drink-choice {min-width:0}
+  .drink-choice span {max-width:100%;overflow-wrap:anywhere}
+  .price-list table {table-layout:fixed}
+  .price-list th:first-child {width:38%}
+  .price-list td {padding-inline:0}
+}
+@media(max-height:490px) and (max-width:1050px) {
+  header {position:relative}
+  nav.open {max-height:80vh}
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {scroll-behavior:auto;transition:none!important}
+}
+body:has(#drink-details[open]) .snowfall span {animation-play-state:paused}
+@supports not (height:100dvh) {
+  #drink-details {max-height:90vh}
+}
+
+@media (max-width:760px) {
+  header {
+    display:grid;
+    grid-template-columns:auto repeat(2,minmax(0,1fr)) auto;
+    column-gap:clamp(5px,2vw,12px);
+  }
+  header .phone {grid-column:1/-1}
+  header .status, header .language {
+    margin:0;
+    width:100%;
+    max-width:136px;
+  }
+  header .status {justify-self:end}
+  header .language {justify-self:start}
+  header .status, header .picker-toggle, header .language select {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    width:100%;
+    height:44px;
+    gap:7px;
+    padding:0 4px;
+    border:1px solid #ebc79199;
+    border-radius:24px;
+    background:#001e154d;
+    color:var(--cream);
+    font:700 clamp(12px,3.35vw,14px)/1 var(--body);
+    letter-spacing:0;
+    white-space:nowrap;
+  }
+  header .language select[hidden] {display:none}
+  header .status::before {flex:none}
+  header .status:hover {border-color:var(--gold)}
+}
+@media(max-width:380px){
+  header {padding-inline:3vw;column-gap:5px}
+  header img {width:38px}
+  header .status, header .picker-toggle {gap:5px;font-size:11px}
+  header .status::before {width:6px;height:6px}
+}
+
+/* Fill the viewport below the header, allowing longer content to scroll. */
+main, main > .hero {
+  min-height:calc(100vh - var(--header-height, 94px));
+  min-height:calc(100dvh - var(--header-height, 94px));
+}
+@media (max-width:760px) {
+  .hero {
+    padding-bottom: min(72vw, 36dvh);
+    background-size:100% 100%, min(170vw, 88vh) auto;
+    background-size:100% 100%, min(170vw, 88dvh) auto;
+    justify-content:center;
+  }
+}
+@media (max-width:760px) and (max-aspect-ratio: 3/4) {
+  .hero {background-size:100% 100%, max(100vw,min(170vw,88dvh)) auto}
+}
+@media (max-width:760px) and (orientation:landscape) {
+  .hero {
+    background:linear-gradient(90deg,#00170e 15%,transparent 75%),url(coffee.jpg) center/cover;
+    padding-block:16px;
+  }
+  .hero h1 {font-size:clamp(38px,8vw,60px);margin-top:12px}
+  .hero p {max-width:46%;margin:12px 0;font-size:14px}
+}

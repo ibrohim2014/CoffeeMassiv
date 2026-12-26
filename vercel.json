@@ -16,13 +16,13 @@
     {
       "source": "/",
       "headers": [
-        { "key": "Link", "value": "</coffee.png>; rel=preload; as=image" }
+        { "key": "Link", "value": "</coffee.jpg>; rel=preload; as=image" }
       ]
     },
     {
       "source": "/(index|massivcoffee)\\.html",
       "headers": [
-        { "key": "Link", "value": "</coffee.png>; rel=preload; as=image" }
+        { "key": "Link", "value": "</coffee.jpg>; rel=preload; as=image" }
       ]
     },
     {

@@ -13,24 +13,20 @@
   "Shirinliklar": ["Десерты","Desserts"],
   "Toshkent • 24/7": ["Ташкент • 24/7","Tashkent • 24/7"],
   "Har kuni, har soatda": ["Каждый день, в любое время","Every day, around the clock"],
-  "Biz haqimizda →": ["О нас →","About us →"],
-  "Manzil va aloqa →": ["Адрес и контакты →","Location and contact →"],
-  "Yuqoriga ↑": ["Наверх ↑","Back to top ↑"],
+  "Yuqoriga": ["Наверх","Back to top"],
   "Massiv Coffee — Toshkentda tun-u kun ochiq qahvaxona. Ertalab ishga shoshayotganingizda ham, kechasi do‘stlar bilan suhbat cho‘zilib ketganida ham eshigimiz ochiq.": ["Massiv Coffee — круглосуточная кофейня в Ташкенте. Мы открыты и когда вы спешите на работу по утрам, и когда беседа с друзьями затянулась до поздней ночи.","Massiv Coffee is a 24-hour café in Tashkent. Our doors are open whether you’re rushing to work or catching up with friends late into the night."],
   "Qahvani qanday yoqtirasiz? Ta’mi kuchli bo‘lsin desangiz, espresso tanlang. Mayin sut ko‘pigi yoqsa, kapuchinoni sinab ko‘ring.": ["Какой кофе вы любите? Для насыщенного вкуса выбирайте эспрессо. Если вам нравится нежная молочная пенка, попробуйте капучино.","How do you like your coffee? Choose espresso for a bold flavour or try a cappuccino for its silky milk foam."],
-  "Menyuni ko‘rish →": ["Смотреть меню →","View menu →"],
   "Ish vaqti": ["Часы работы","Opening hours"],
   "Haftasiga 7 kun": ["7 дней в неделю","7 days a week"],
   "Dam olish kunlari ham 24 soat ochiqmiz.": ["Мы открыты круглосуточно даже в выходные.","We’re open around the clock, even on weekends."],
-  "Bizni topish →": ["Как нас найти →","Find us →"],
+  "Bizni topish": ["Как нас найти","Find us"],
   "Toshkent": ["Ташкент","Tashkent"],
   "Manzil va aloqa": ["Адрес и контакты","Location and contact"],
   "Dushanbadan yakshanbagacha, 24 soat.": ["Круглосуточно, с понедельника по воскресенье.","Open 24 hours, Monday to Sunday."],
   "Toshkentda hozir": ["Сейчас в Ташкенте","Local time in Tashkent"],
   "Toshkent, O‘zbekiston": ["Ташкент, Узбекистан","Tashkent, Uzbekistan"],
-  "Google Maps’da qidirish ↗": ["Найти на Google Картах ↗","Search Google Maps ↗"],
+  "Google Maps’da qidirish": ["Найти на Google Картах","Search Google Maps"],
   "Tashrifdan oldin menyu bilan tanishing": ["Посмотрите меню перед визитом","Explore the menu before your visit"],
-  "Menyu →": ["Меню →","Menu →"],
   "Bizning menyu": ["Наше меню","Our menu"],
   "Barchasi": ["Все","All"],
   "Espresso": ["Эспрессо","Espresso"],
@@ -182,9 +178,7 @@ function mountLanguagePicker(select) {
   root.className = 'language picker';
   root.innerHTML = `
     <button class="picker-toggle" type="button" aria-expanded="false" aria-controls="language-options">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-        <circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/>
-      </svg>
+      <i class="bi bi-globe2" aria-hidden="true"></i>
       <span></span>
     </button>
     <div id="language-options" role="group" hidden></div>`;
@@ -248,3 +242,4 @@ function mountLanguagePicker(select) {
   root.append(select);
 }
 mountLanguagePicker(selector);
+

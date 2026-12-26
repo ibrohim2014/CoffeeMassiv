@@ -1,0 +1,25 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 380" fill="none" stroke="#96652f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <g id="leaf">
+      <path d="M0 0Q-12-26-3-45C12-68 7-94 37-116Q57-131 63-158Q65-133 76-114C88-91 69-74 69-58Q57-9 0 0Z"/>
+      <path d="M0 0Q53-72 63-158M11-17Q1-30 0-51M22-36Q11-58 15-80M34-62Q25-82 28-103M45-87Q38-102 43-118M11-17Q35-20 54-33M22-36Q48-40 66-57M34-62Q57-70 75-87M45-87Q61-91 73-109"/>
+    </g>
+    <g id="bean">
+      <ellipse rx="13" ry="20"/>
+      <path d="M2-19C-12-3 11 4-1 19M5-18C-7-3 15 2 2 19"/>
+    </g>
+  </defs>
+  <g opacity=".24">
+    <path d="M356 361Q323 222 150 113Q81 74 70-12M355 371Q309 210 149 117"/>
+    <use href="#leaf" transform="translate(268 212) rotate(-30)"/>
+    <use href="#leaf" transform="translate(261 206) rotate(-135) scale(.95)"/>
+    <use href="#leaf" transform="translate(166 123) rotate(-107) scale(.78)"/>
+    <use href="#leaf" transform="translate(154 115) rotate(-9) scale(.86)"/>
+    <use href="#leaf" transform="translate(315 286) rotate(-146) scale(.78)"/>
+    <use href="#bean" transform="translate(210 129) rotate(32)"/>
+    <use href="#bean" transform="translate(202 170) rotate(-53)"/>
+    <use href="#bean" transform="translate(228 151) rotate(34)"/>
+    <use href="#bean" transform="translate(121 78) rotate(12) scale(.76)"/>
+    <use href="#bean" transform="translate(97 86) rotate(-58) scale(.76)"/>
+  </g>
+</svg>

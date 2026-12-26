@@ -8,13 +8,32 @@
     content="Massiv Coffee — Toshkentda tun-u kun ochiq qahvaxona. Qahva, sovuq ichimliklar va shirinliklar menyusi.">
   <title>Biz haqimizda | Massiv Coffee — Toshkentda 24/7</title>
   <link rel="icon" href="logo.svg">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=drinks9">
   <script defer src='languages.js'></script>
   <script defer src='main.js'></script>
 </head>
 
 
-<body id="bosh">
+<body id="bosh"><script>
+(() => {
+  if (performance.getEntriesByType('navigation')[0]?.type !== 'reload') return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const intro = document.createElement('div');
+  intro.className = 'coffee-intro';
+  intro.setAttribute('aria-hidden','true');
+  intro.innerHTML = `<svg viewBox="0 0 160 150" width="160" height="150">
+    <defs><clipPath id="mug"><path d="M27 62H121Q121 128 74 128T27 62Z"/></clipPath></defs>
+    <g clip-path="url(#mug)"><rect class="brew" x="24" y="69" width="100" height="65" fill="#b96d36" stroke="#efc083" stroke-width="6"/></g>
+    <path class="pour" d="M74 8V125" stroke="#cf894b" stroke-width="6" stroke-linecap="round"/>
+    <path d="M27 62H121Q121 128 74 128T27 62ZM122 71C160 58 154 107 112 106M20 136H130" fill="none" stroke="#fff6e6" stroke-width="4" stroke-linecap="round"/>
+  </svg><b>Massiv Coffee</b>`;
+  document.body.prepend(intro);
+  const dismiss = () => intro.remove();
+  setTimeout(dismiss,1500);
+  document.addEventListener('keydown',dismiss,{once:true});
+  document.addEventListener('pointerdown',dismiss,{once:true});
+})();
+</script>
   <header>
     <a href="index.html"><img src="logo.svg" alt="Massiv Coffee" width="59"></a>
     <nav id="nav"><a href="index.html">Bosh sahifa</a>
@@ -46,7 +65,7 @@
           bilan suhbat cho‘zilib ketganida ham eshigimiz ochiq.</p>
         <p>Qahvani qanday yoqtirasiz? Ta’mi kuchli bo‘lsin desangiz, espresso tanlang. Mayin sut ko‘pigi yoqsa,
           kapuchinoni sinab ko‘ring.</p>
-        <a class="cta" href="menyu.html">Menyuni ko‘rish →</a>
+        <a class="cta" href="menyu.html">Menyuni ko‘rish <span>→</span></a>
       </div>
       <div class="photo"></div>
     </section>
@@ -63,3 +82,10 @@
 </body>
 
 </html>
+
+
+
+
+
+
+

@@ -1,4 +1,4 @@
-{
+﻿{
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "headers": [
     {
@@ -28,8 +28,9 @@
     {
       "source": "/menyu.html",
       "headers": [
-        { "key": "Link", "value": "</drinks.png>; rel=preload; as=image" }
+        { "key": "Link", "value": "</photos/1.jpg>; rel=preload; as=image" }
       ]
     }
   ]
 }
+

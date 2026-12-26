@@ -1,0 +1,8 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" stroke="#b28751" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+<defs><g id="bean"><ellipse rx="9" ry="14"/><path d="M2-13C-10-3 10 3-2 13"/></g></defs>
+<ellipse cx="94" cy="97" rx="61" ry="16"/><ellipse cx="94" cy="99" rx="54" ry="11"/>
+<path d="M33 97Q35 153 75 163H113Q150 153 155 97M154 106C198 87 190 145 137 146M153 114C183 101 176 136 144 137M49 122Q54 144 74 151M62 158C-25 170 53 190 109 183S220 164 126 158M42 179Q95 200 153 179M94 106Q61 97 90 94L94 96Q102 89 112 97Q114 101 94 106Z"/>
+<path d="M92 82C124 61 66 53 100 17C84 51 137 60 92 82ZM74 76Q87 67 74 59T75 38M119 78C145 60 111 53 122 37"/>
+<use href="#bean" transform="translate(46 53) rotate(-35)"/><use href="#bean" transform="translate(158 59) rotate(38)"/>
+<path d="M23 51Q31 51 31 40Q31 51 39 51Q31 51 31 62Q31 51 23 51ZM159 33Q167 33 167 23Q167 33 175 33Q167 33 167 43Q167 33 159 33Z" fill="#b28751" stroke="none"/>
+</svg>

@@ -1,0 +1,62 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="-300 -300 600 600" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <g id="petal" stroke="currentColor" stroke-width="1.7">
+      <path d="M0-44C-46-95-14-108 0-149C14-108 46-95 0-44Z"/>
+      <path d="M0-60Q-27-94 0-127Q27-94 0-60Z" fill="currentColor" fill-opacity=".16"/>
+      <path d="M0-75C-12-85 12-98 0-112"/>
+      <path d="M0-155Q-5-179-22-181Q-6-187 0-211Q6-187 22-181Q5-179 0-155Z"/>
+      <circle cy="-182" r="4" fill="currentColor"/>
+    </g>
+    <g id="vine" stroke="currentColor" stroke-width="1.6">
+      <path d="M0-137C-78-207-10-217 0-273C10-217 78-207 0-137Z"/>
+      <path d="M0-148C-57-204-9-215 0-248C9-215 57-204 0-148Z"/>
+      <path d="M0-156Q-28-194 0-222Q28-194 0-156Z" fill="currentColor" fill-opacity=".22"/>
+      <path d="M0-160V-214M0-182L-11-194M0-182L11-194M0-171L-9-181M0-171L9-181"/>
+      <circle cy="-284" r="3" fill="currentColor"/>
+      <path d="M-39-196Q-40-229-12-251Q-29-222-39-196Z"/>
+    </g>
+    <g id="rosette">
+    <use href="#petal" transform="rotate(0)"/>
+    <use href="#petal" transform="rotate(22.5)"/>
+    <use href="#petal" transform="rotate(45)"/>
+    <use href="#petal" transform="rotate(67.5)"/>
+    <use href="#petal" transform="rotate(90)"/>
+    <use href="#petal" transform="rotate(112.5)"/>
+    <use href="#petal" transform="rotate(135)"/>
+    <use href="#petal" transform="rotate(157.5)"/>
+    <use href="#petal" transform="rotate(180)"/>
+    <use href="#petal" transform="rotate(202.5)"/>
+    <use href="#petal" transform="rotate(225)"/>
+    <use href="#petal" transform="rotate(247.5)"/>
+    <use href="#petal" transform="rotate(270)"/>
+    <use href="#petal" transform="rotate(292.5)"/>
+    <use href="#petal" transform="rotate(315)"/>
+    <use href="#petal" transform="rotate(337.5)"/>
+      <g transform="rotate(11.25)">
+    <use href="#vine" transform="rotate(0)"/>
+    <use href="#vine" transform="rotate(22.5)"/>
+    <use href="#vine" transform="rotate(45)"/>
+    <use href="#vine" transform="rotate(67.5)"/>
+    <use href="#vine" transform="rotate(90)"/>
+    <use href="#vine" transform="rotate(112.5)"/>
+    <use href="#vine" transform="rotate(135)"/>
+    <use href="#vine" transform="rotate(157.5)"/>
+    <use href="#vine" transform="rotate(180)"/>
+    <use href="#vine" transform="rotate(202.5)"/>
+    <use href="#vine" transform="rotate(225)"/>
+    <use href="#vine" transform="rotate(247.5)"/>
+    <use href="#vine" transform="rotate(270)"/>
+    <use href="#vine" transform="rotate(292.5)"/>
+    <use href="#vine" transform="rotate(315)"/>
+    <use href="#vine" transform="rotate(337.5)"/>
+      </g>
+      <g stroke="currentColor" stroke-width="1.6">
+        <circle r="38"/><circle r="45"/><circle r="136"/>
+        <circle r="130" stroke-dasharray="1 7" stroke-width="3"/>
+        <circle r="21"/><path d="M0-36L10-10L36 0L10 10L0 36L-10 10L-36 0L-10-10Z"/>
+      </g>
+    </g>
+  </defs>
+  <use href="#rosette" color="#fffdf3" y="2"/>
+  <use href="#rosette" color="#a4783f" opacity=".62"/>
+</svg>

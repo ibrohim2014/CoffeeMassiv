@@ -1060,8 +1060,10 @@ header {box-shadow:0 3px 18px #001c131a}
 }
 .drink-choice img {width:76px;height:76px;object-fit:cover;border-radius:14px}
 #menyu .drink-choice:focus {outline:none}
-.drink-choice:focus-visible img {outline:2px solid var(--green);outline-offset:3px}
-.drink-choice:focus-visible span {text-decoration:underline;text-underline-offset:4px}
+.price-list tbody tr:has(.drink-choice:focus-visible) {
+  background:#e3eddf;
+  box-shadow:inset 3px 0 var(--green);
+}
 .price-list tbody tr:active {background:#efe8d6}
 .drink-choice span::after {content:"\f144";font:12px bootstrap-icons;margin-left:5px;color:#976532}
 .price-list tbody tr {cursor:pointer}

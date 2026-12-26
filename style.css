@@ -1289,3 +1289,16 @@ main, main > .hero {
   background:var(--gold);
   transform-origin:left;
 }
+
+.contact-map {
+  display:block;
+  width:100%;
+  min-width:0;
+  height:clamp(420px,42vw,580px);
+  border:0;
+  border-radius:18px;
+  background:#e4ebe2;
+}
+@media(max-width:760px){
+  .contact-map {height:clamp(360px,60vh,480px)}
+}
